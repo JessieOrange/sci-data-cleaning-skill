@@ -1,0 +1,58 @@
+{
+  "case_id": "string (案例标识)",
+  "status": "success | partial | failed",
+  "task_type": "scientific_data_cleaning",
+  "main_result": {
+    "cleaned_table": "cleaned.csv",
+    "quality_report": "quality_report.json",
+    "final_status": "string"
+  },
+  "sources": ["string (输入文件、字典、规则、工单路径)"],
+  "cleaning_summary": {
+    "missing_marked": 0,
+    "unit_conversions": 0,
+    "duplicates_dropped": 0,
+    "outliers_flagged": 0,
+    "imputed": 0
+  },
+  "quality_report": {
+    "generated_from": "cleaned.csv",
+    "rows_after_cleaning": 0,
+    "columns": 0,
+    "fields": [
+      {
+        "field": "string",
+        "total": 0,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "non_missing": 0,
+        "unique": 0,
+        "dtype": "numeric | text",
+        "min": null,
+        "max": null
+      }
+    ],
+    "outliers_flagged": 0
+  },
+  "rule_config": {},
+  "reproducibility": {
+    "snapshot": {"files": []},
+    "rules_file": "rule_config.json"
+  },
+  "verify": {
+    "report_table_mismatches": [],
+    "imputed_cells": [],
+    "clean": true
+  },
+  "uncertainty": ["string (缺失、异常、无法解释、无法确认单位等)"],
+  "change_records": [
+    {
+      "row": 0,
+      "column": "string",
+      "action": "unit_convert | dedup_drop | missing_mark",
+      "from": "string",
+      "to": "string",
+      "reason": "string"
+    }
+  ]
+}

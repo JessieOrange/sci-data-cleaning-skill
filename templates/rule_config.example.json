@@ -1,0 +1,46 @@
+{
+  "table": {
+    "file": "data.csv",
+    "encoding": "auto",
+    "delimiter": "auto",
+    "comment": "encoding 可填 auto/gb18030/utf-8/cp1252；delimiter 可填 auto/,/\\t/;"
+  },
+  "missing": {
+    "sentinels": ["-999", "-9999", "NA", "N/A", "null", "NaN", "None", "", " ", "-", "--"],
+    "types": {
+      "未检测": ["未检测", "未检出", "not detected", "ND", "n.d."],
+      "低于检出限": ["低于检出限", "<LOD", "<lod", "检出限以下", "<0.01"],
+      "录入缺失": ["-999", "-9999", "", "NA", "null", "NaN", "None", "-", "--"]
+    },
+    "comment": "sentinels 里的字符串会被标记为『录入缺失』并置空；0 永远是真值，绝不当缺失。"
+  },
+  "fields": [
+    {
+      "name": "concentration",
+      "type": "numeric",
+      "unit": "mg/L",
+      "valid_min": 0,
+      "valid_max": 100,
+      "precision": 3,
+      "outlier_rule": "physical",
+      "comment": "物理上下限之外只标记异常、不剔除、不填补。规则来源写清楚，推断的要注明。"
+    }
+  ],
+  "unit_conversions": [
+    {
+      "field": "concentration",
+      "from_unit": "μg/mL",
+      "to_unit": "mg/L",
+      "factor": 1.0,
+      "comment": "μg/mL 与 mg/L 数值相等；mg/L 转 μg/mL 则 factor=1000。换算无损、可逆。"
+    }
+  ],
+  "dedup": {
+    "keys": ["sample_id", "metric"],
+    "fuzzy_normalize": true,
+    "keep": "first",
+    "comment": "keys 是真实主键；fuzzy_normalize 先做去空格/小写规范化再判重。无可靠主键则 keys=[]，不强行去重。"
+  },
+  "do_not_impute": true,
+  "do_not_infer_statistics": true
+}
